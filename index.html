@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI时代大数据人才培养阶梯课程体系 (七阶)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .header p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .header .company {
+            font-size: 14px;
+            color: #999;
+        }
+
+        /* 核心：Grid 布局实现自动适应列数和响应式 */
+        .curriculum-flow {
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px; 
+            padding: 20px 0;
+        }
+
+        .level-module {
+            min-width: 280px;
+            flex-shrink: 0;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 3px solid;
+            position: relative;
+        }
+
+        .level-module:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .level-module::after {
+            display: none; 
+        }
+
+        /* 颜色和模块样式 - L1-L7 */
+        .module-l1 { background: linear-gradient(135deg, #ebf5ff 0%, #d6ebff 100%); border-color: #3498db; }
+        .module-l2 { background: linear-gradient(135deg, #e8f8f0 0%, #d0f0e0 100%); border-color: #27ae60; }
+        .module-l3 { background: linear-gradient(135deg, #f3ebff 0%, #e6d6ff 100%); border-color: #9b59b6; }
+        .module-l4 { background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%); border-color: #00bcd4; }
+        .module-l5 { background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); border-color: #ff9800; border-width: 4px; }
+        .module-l6 { background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%); border-color: #e91e63; }
+        .module-l7 { background: linear-gradient(135deg, #e8eaf6 0%, #c5cae9 100%); border-color: #3f51b5; }
+
+        .module-header {
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 2px solid rgba(0,0,0,0.1);
+        }
+
+        .module-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .module-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .core-badge {
+            display: inline-block;
+            background: #ff9800;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .module-theme {
+            font-size: 14px;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .course-list {
+            padding: 20px;
+        }
+
+        .course-item {
+            background: white;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #2c3e50;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            position: relative; 
+        }
+
+        .course-item:hover {
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transform: translateX(5px);
+        }
+
+        /* === 课程高亮样式 START === */
+        .highlighted-course {
+            font-weight: bold;
+            color: #e74c3c; /* 深红色文字 */
+            border-left: 5px solid #e74c3c; /* 红色左边框 */
+            padding-left: 10px !important; /* 调整内边距适应边框 */
+        }
+        /* === 课程高亮样式 END === */
+        
+        /* === 自定义提示框样式 START === */
+        .course-item[data-tooltip]:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%; 
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px); 
+            background: #2c3e50; 
+            color: white; 
+            padding: 8px 12px;
+            border-radius: 5px;
+            white-space: pre-wrap; 
+            text-align: left;
+            max-width: 300px;
+            width: max-content;
+            z-index: 10;
+            font-size: 13px;
+            line-height: 1.5;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 提示框小箭头 */
+        .course-item[data-tooltip]:hover::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-2px);
+            border: 6px solid transparent;
+            border-top-color: #2c3e50; 
+            z-index: 10;
+        }
+        /* === 自定义提示框样式 END === */
+
+        .course-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .footer {
+            margin-top: 50px;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .footer h3 {
+            font-size: 20px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+
+        .feature-item h4 {
+            font-size: 16px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .feature-item p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>AI时代大数据人才培养新生态</h1>
+            <p>七阶递进课程体系：从数据到资产的价值跃迁</p>
+            <div class="company">广东轩辕网络科技股份有限公司 · 轩辕汇智AI中台 + 轩辕汇课平台</div>
+        </div>
+
+        <div class="curriculum-flow">
+            <div class="level-module module-l1">
+                <div class="module-header">
+                    <div class="module-icon">📚</div>
+                    <div class="module-title">L1 基础阶</div>
+                    <div class="module-theme">数据思维与编码</div>
+                </div>
+                <div class="course-list">
+                    <div class="course-item highlighted-course" data-tooltip="课时: 32&#10;概述: 掌握Python基本语法、数据结构和面向对象编程，为大数据处理打下基础。">Python程序设计基础</div>
+                    <div class="course-item highlighted-course" data-tooltip="课时: 16&#10;概述: 了解大数据概念、发展趋势、关键技术（Hadoop/Spark）及行业应用。">大数据技术概论</div>
+                    <div class="course-item" data-tooltip="课时: 24&#10;概述: 学习关系型数据库基本原理，熟练掌握SQL查询、DDL和DML操作。">数据库原理与SQL</div>
+                    <div class="course-item" data-tooltip="课时: 16&#10;概述: 培养从数据中发现问题、分析问题和解决问题的逻辑思维能力。">数据思维训练</div>
+                    <div class="course-item" data-tooltip="课时: 16&#10;概述: 学习元数据的概念、类型及其在数据治理中的作用和初级应用。">元数据管理入门</div>
+                </div>
+            </div>
+
+            <div class="level-module module-l2">
+                <div class="module-header">
+                    <div class="module-icon">💾</div>
+                    <div class="module-title">L2 采集清洗阶</div>
+                    <div class="module-theme">数据获取与治理</div>
+                </div>
+                <div class="course-list">
+                    <div class="course-item highlighted-course" data-tooltip="课时: 24&#10;概述: 掌握各类数据源的接入方法，包括API接口、日志文件等，进行数据预处理。">数据采集技术实战</div>
+                    <div class="course-item" data-tooltip="课时: 32&#10;概述: 使用Python等工具，开发高效、稳定的网络爬虫，获取公开网络数据。">网络爬虫开发</div>
+                    <div class="course-item highlighted-course" data-tooltip="课时: 24&#10;概述: 学习Extract-Transform-Load (ETL) 流程的设计原则和实现方法。">ETL流程设计</div>
+                    <div class="course-item" data-tooltip="课时: 16&#10;概述: 掌握数据质量评估标准，学习数据清洗、去重和标准化技术。">数据质量管理</div>
+                    <div class="course-item" data-tooltip="课时: 16&#10;概述: 了解数据血缘的概念，掌握数据流向跟踪和影响分析方法。">数据血缘分析</div>
+                    <div class="course-item" data-tooltip="课时: 24&#10;概述: 学习使用Apache Airflow进行任务依赖管理和自动化调度。">Airflow调度实践</div>
+                </div>
+            </div>
+
+            <div class="level-module module-l3">
+                <div class="module-header">
+                    <div class="module-icon">☁️</div>
+                    <div class="module-title">L3 存储计算阶</div>
+                    <div class="module-theme">分布式计算与存储</div>
+                </div>
+                <div class="course-list">
+                    <div class="course-item highlighted-course" data-tooltip="课时: 32&#10;概述: 深入理解HDFS、YARN等Hadoop核心组件的原理与配置。">Hadoop生态系统</div>
+                    <div class="course-item" data-tooltip="课时: 32&#10;概述: 掌握Apache Spark的编程模型、RDD/DataFrame操作及性能优化。">Spark计算引擎</div>
+                    <div class="course-item" data-tooltip="课时: 24&#10;概述: 学习使用Hive构建离线数据仓库，掌握HQL和数据建模。">Hive数据仓库</div>
+                    <div class="course-item" data-tooltip="课时: 32&#10;概述: 掌握Apache Flink进行流数据处理、窗口操作及状态管理。">实时流计算Flink</div>
+                    <div class="course-item" data-tooltip="课时: 16&#10;概述: 学习NoSQL数据库、分布式文件系统等存储技术的底层原理。">分布式存储原理</div>
+                    <div class="course-item" data-tooltip="课时: 16&#10;概述: 掌握Hadoop和Spark任务的性能监控、参数调整和资源管理。">大数据性能调优</div>
+                </div>
+            </div>
+
+            <div class="level-module module-l4">
+                <div class="module-header">
+                    <div class="module-icon">🗄️</div>
+                    <div class="module-title">L4 数据湖阶</div>
+                    <div class="module-theme">海量数据资产化</div>
+                </div>
+                <div class="course-list">
+                    <div class="course-item" data-tooltip="课时: 24&#10;概述: 学习数据湖与数据仓库的区别，掌握数据湖的架构和分层模型。">数据湖架构设计</div>
+                    <div class="course-item" data-tooltip="课时: 16&#10;概述: 掌握Delta Lake, Hudi 或 Iceberg 等 Lakehouse 技术的集成与应用。">Lakehouse技术实践</div>
+                    <div class="course-item" data-tooltip="课时: 16&#10;概述: 深入学习Apache Iceberg的原理，掌握其Time Travel和Schema Evolution特性。">Iceberg表格式</div>
+                    <div class="course-item" data-tooltip="课时: 16&#10;概述: 学习数据版本控制方法，确保数据可追溯性和一致性。">数据版本管理</div>
+                    <div class="course-item" data-tooltip="课时: 16&#10;概述: 掌握基于访问频率和价值的数据分层存储策略。">冷热数据分层</div>
+                    <div class="course-item" data-tooltip="课时: 24&#10;概述: 学习数据资产目录的构建和管理，实现数据的可发现性。">数据资产编目</div>
+                    <div class="course-item" data-tooltip="课时: 16&#10;概述: 构建完整的数据治理框架，包括组织、流程和技术标准。">数据治理体系</div>
+                </div>
+            </div>
+
+            <div class="level-module module-l5">
+                <div class="module-header">
+                    <div class="module-icon">✨</div>
+                    <div class="module-title">L5 RAG核心模块</div>
+                    <span class="core-badge">核心模块</span>
+                    <div class="module-theme">向量知识库与智能检索</div>
+                </div>
+                <div class="course-list">
+                    <div class="course-item" data-tooltip="课时: 16&#10;概述: 理解向量嵌入技术，掌握Milvus、Weaviate等向量数据库的存储与查询原理。">向量数据库原理</div>
+                    <div class="course-item" data-tooltip="课时: 24&#10;概述: 学习Word2Vec、BERT、Embedding模型等文本转换成向量的方法。">文本向量化技术</div>
+                    <div class="course-item" data-tooltip="课时: 16&#10;概述: 掌握图像、语音、文本等多种数据类型统一嵌入向量空间的方法。">多模态Embedding</div>
+                    <div class="course-item" data-tooltip="课时: 24&#10;概述: 学习检索增强生成 (RAG) 系统的完整架构，包括检索、重排和生成。">RAG架构设计</div>
+                    <div class="course-item" data-tooltip="课时: 32&#10;概述: 使用LangChain框架快速开发LLM应用、Agent和RAG系统。">LangChain应用开发</div>
+                    <div class="course-item" data-tooltip="课时: 16&#10;概述: 掌握设计高效Prompt的技巧，优化LLM的输出质量和准确性。">Prompt工程实践</div>
+                    <div class="course-item" data-tooltip="课时: 24&#10;概述: 学习构建具有规划、反思和工具调用能力的自主智能体。">智能体Agent开发</div>
+                    <div class="course-item" data-tooltip="课时: 16&#10;概述: 学习知识图谱的建模、存储和查询技术，增强RAG检索精度。">知识图谱构建</div>
+                    <div class="course-item" data-tooltip="课时: 16&#10;概述: 掌握提高向量检索效率和准确性的多种优化方法。">语义检索优化</div>
+                </div>
+            </div>
+
+            <div class="level-module module-l6">
+                <div class="module-header">
+                    <div class="module-icon">🧠</div>
+                    <div class="module-title">L6 智能分析阶</div>
+                    <div class="module-theme">数据挖掘与机器学习</div>
+                </div>
+                <div class="course-list">
+                    <div class="course-item highlighted-course" data-tooltip="课时: 24&#10;概述: 学习常见的分类、聚类、关联规则等数据挖掘算法及其应用。">数据挖掘算法</div>
+                    <div class="course-item" data-tooltip="课时: 32&#10;概述: 掌握线性回归、决策树、SVM等传统机器学习模型及Scikit-learn使用。">机器学习基础</div>
+                    <div class="course-item" data-tooltip="课时: 32&#10;概述: 学习神经网络、CNN、RNN等深度学习模型，并使用TensorFlow/PyTorch进行实践。">深度学习应用</div>
+                    <div class="course-item" data-tooltip="课时: 16&#10;概述: 掌握数据清洗、缺失值处理、特征选择和转换等关键技术。">特征工程实践</div>
+                    <div class="course-item" data-tooltip="课时: 16&#10;概述: 掌握准确率、召回率、F1-Score、交叉验证等模型性能评估方法。">模型评估与优化</div>
+                    <div class="course-item" data-tooltip="课时: 24&#10;概述: 学习协同过滤、基于内容的推荐等推荐系统算法原理和架构设计。">推荐系统设计</div>
+                    <div class="course-item" data-tooltip="课时: 24&#10;概述: 学习模型训练、部署、监控和迭代的工程化流程和工具链。">MLOps工程化</div>
+                </div>
+            </div>
+
+            <div class="level-module module-l7">
+                <div class="module-header">
+                    <div class="module-icon">🏢</div>
+                    <div class="module-title">L7 中台资产阶</div>
+                    <div class="module-theme">数据资产运营</div>
+                </div>
+                <div class="course-list">
+                    <div class="course-item highlighted-course" data-tooltip="课时: 24&#10;概述: 掌握使用Echarts, Tableau等工具进行数据展示和洞察挖掘。">数据可视化技术</div>
+                    <div class="course-item" data-tooltip="课时: 24&#10;概述: 学习数据资产的识别、盘点、计量和价值评估。">数据资产管理</div>
+                    <div class="course-item" data-tooltip="课时: 24&#10;概述: 掌握AI中台的概念、分层架构和核心功能设计。">AI中台架构设计</div>
+                    <div class="course-item" data-tooltip="课时: 16&#10;概述: 学习如何设计多个智能体协作完成复杂任务的系统。">多Agent协同</div>
+                    <div class="course-item" data-tooltip="课时: 16&#10;概述: 学习数据资产会计核算和市场估值的理论和方法。">数据资产估值</div>
+                    <div class="course-item" data-tooltip="课时: 16&#10;概述: 掌握数据加密、脱敏、访问控制及相关法律法规。">数据安全与合规</div>
+                    <div class="course-item" data-tooltip="课时: 16&#10;概述: 学习DataOps理念，将DevOps方法应用于数据管道和资产管理。">DataOps实践</div>
+                    <div class="course-item" data-tooltip="课时: 48&#10;概述: 模拟企业真实项目，运用所学技术完成端到端的大数据/AI应用开发。">企业级项目综合实训</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3>🎓 培养特色</h3>
+            <div class="features">
+                <div class="feature-item">
+                    <h4>教材驱动</h4>
+                    <p>7本大数据核心教材体系化重组<br>章节级对齐教学路线</p>
+                </div>
+                <div class="feature-item">
+                    <h4>真实环境</h4>
+                    <p>企业脱敏数据集 + 生产级环境<br>毕业即可交付数字资产</p>
+                </div>
+                <div class="feature-item">
+                    <h4>全链路可视</h4>
+                    <p>学习-能力-就业全流程数据资产化<br>个人资产包一键导出</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
